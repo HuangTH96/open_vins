@@ -1,0 +1,51 @@
+# adapted from mvd35/kalibr_imucam_chain.yaml in MicoAir MVD35 project
+# With following changes:
+# --------------------
+# 1. ros topic name.  
+# cam0/rostopic. /camera/D430/infra1/image_rect_raw -> /camera/D435i/infra1/image_rect_raw. 
+# cam1/rostopic. /camera/D430/infra2/image_rect_raw -> /camera/D435i/infra2/image_rect_raw
+# 2. camera intrisincs
+# cam0/instrincs. Filled with values in K matrix given by `ros2 topic echo /camera/D435i/infra1/camera_info  --once`
+# cam1/instrincs. Filled with values in K matrix given by `ros2 topic echo /camera/D435i/infra2/camera_info  --once`
+# 3. camera distortion_coeffs
+# cam0/distortion_coeffs. Filled with values in d matrix given by `ros2 topic echo /camera/D435i/infra1/camera_info  --once`
+# cam1/distortion_coeffs. Filled with values in d matrix given by `ros2 topic echo /camera/D435i/infra2/camera_info  --once`
+# 3. camera extrinsics
+# --------------------
+
+%YAML:1.0
+
+cam0:
+  T_cam_imu:
+    - [0.004139349747790816, -0.9999895099734424, -0.001961052457221779, 0.028458700937419822]
+    - [0.004196650144939751, 0.001978423506703353, -0.9999892369260726, 0.006922705798332289]
+    - [0.9999826268046992, 0.004131075344584623, 0.004204795508811782, -0.0718433952637871]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0.0,0.0,0.0,0.0]
+  distortion_model: radtan
+  intrinsics: [240.6984100341797, 240.6984100341797, 239.9937286376953, 142.67098999023438]
+  resolution: [480, 270]
+  rostopic: /camera/D435i/infra1/image_rect_raw
+  timeshift_cam_imu: 0.0015265693207691007
+
+cam1:
+  T_cam_imu:
+    - [0.0056911421246628735, -0.9999816277363835, -0.002086885480835965, -0.022273451739225188]
+    - [0.00979913093132101, 0.0021425881046334694, -0.9999496919091505, 0.006529513801145769]
+    - [0.9999357919058143, 0.005670406150102392, 0.00981114467252242, -0.07172425083467125]
+    - [0.0, 0.0, 0.0, 1.0]
+  T_cn_cnm1:
+    - [0.9999987880221692, 0.00013235959337063808, 0.00155126887726276, -0.05062158604874529]
+    - [-0.00014104979826174623, 0.9999842918476067, 0.005603227908420616, 1.348575713489018e-05]
+    - [-0.0015505028687273124, -0.0056034399235948005, 0.9999830985581084, 0.00020084643563892773]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0.0,0.0,0.0,0.0]
+  distortion_model: radtan
+  intrinsics: [240.6984100341797, 239.9937286376953, 240.6984100341797, 142.67098999023438]
+  resolution: [480, 270]
+  rostopic: /camera/D435i/infra2/image_rect_raw
+  timeshift_cam_imu: 0.0015607790733976018
