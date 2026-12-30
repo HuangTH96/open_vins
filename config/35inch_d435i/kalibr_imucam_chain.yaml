@@ -1,3 +1,4 @@
+%YAML:1.0
 # adapted from mvd35/kalibr_imucam_chain.yaml in MicoAir MVD35 project
 # With following changes:
 # --------------------
@@ -17,8 +18,6 @@
 # --------------------
 
 # TODO: fine tune T_cam_imu and timeshift_cam_imu
-
-%YAML:1.0
 
 cam0:
   T_cam_imu:              # inverse of T_imu_can

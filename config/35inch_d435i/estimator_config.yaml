@@ -1,11 +1,10 @@
+%YAML:1.0 # need to specify the file type at the top!
+
 # adapted from mvd35/estimator_config.yaml in MicoAir MVD35 project
 # With following changes:
 # --------------------
 # calib_cam_intrinsics. From True -> False. Directly read from output of rostopic /camera/D435i/infra*/camera_info
 # --------------------
-
-
-%YAML:1.0 # need to specify the file type at the top!
 
 verbosity: "INFO" # ALL, DEBUG, INFO, WARNING, ERROR, SILENT
 

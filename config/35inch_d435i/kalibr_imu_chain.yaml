@@ -1,10 +1,9 @@
+%YAML:1.0
 # adapted from mvd35/kalibr_imu_chain.yaml in MicoAir MVD35 project
 # With following changes:
 # --------------------
 # rostopic. /mavros/imu/data_raw -> /imu/data_raw
 # --------------------
-
-%YAML:1.0
 
 imu0:
   T_i_b:
